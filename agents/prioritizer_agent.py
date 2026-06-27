@@ -6,7 +6,7 @@ class PrioritizerAgent:
 
     def _call(self, prompt: str) -> str:
         body = json.dumps({
-            "model": "google/gemma-4-31b-it:free",
+            "model": "nvidia/llama-3.1-nemotron-nano-8b-v1:free",
             "messages": [{"role": "user", "content": prompt}]
         }).encode()
         req = urllib.request.Request(

@@ -5,7 +5,7 @@ class PlannerAgent:
         self.api_key = api_key
 
     def _call(self, prompt: str) -> str:
-        body = json.dumps({"model": "google/gemma-4-31b-it:free", "messages": [{"role": "user", "content": prompt}]}).encode()
+        body = json.dumps({"model": "nvidia/llama-3.1-nemotron-nano-8b-v1:free", "messages": [{"role": "user", "content": prompt}]}).encode()
         req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=body, headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}"}, method="POST")
         with urllib.request.urlopen(req, timeout=60) as resp:
             return json.loads(resp.read())["choices"][0]["message"]["content"]
